@@ -1,26 +1,123 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ===========================================================================
+   RunShoe Deals — design tokens
+   Warm-paper base, one disciplined flame accent, evergreen "savings" signal.
+   Display: Bricolage Grotesque · Body/UI/prices: Hanken Grotesk.
+   =========================================================================== */
+
+@theme {
+  /* --- Color: near-neutral warm base --- */
+  --color-bg: #faf6ee; /* warm paper background */
+  --color-surface: #fffdf9; /* card / raised surface */
+  --color-surface-sunk: #f1e9db; /* recessed wells, image placeholders */
+  --color-text: #261f1a; /* deep warm espresso ink */
+  --color-muted: #6b6258; /* warm taupe — secondary text */
+  --color-line: #e7decd; /* hairline borders */
+
+  /* --- Color: ONE warm accent (brand + actions) --- */
+  --color-accent: #c3401b; /* flame/persimmon */
+  --color-accent-strong: #a23310; /* hover / pressed */
+  --color-accent-soft: #f7e6dc; /* accent wash (badges, fills) */
+
+  /* --- Color: savings signal (money saved / best price) --- */
+  --color-savings: #157a52; /* evergreen */
+  --color-savings-strong: #0f5e3f; /* text on light, emphasis */
+  --color-savings-soft: #e1efe7; /* savings wash (best-price lift, sale badge) */
+
+  /* --- Type scale (slightly large base for legibility) --- */
+  --text-2xs: 0.75rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem; /* 17px */
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.9375rem;
+  --text-2xl--line-height: 1.1;
+  --text-3xl: 2.5rem;
+  --text-3xl--line-height: 1.06;
+  --text-4xl: 3.25rem;
+  --text-4xl--line-height: 1.02;
+  --text-5xl: 4rem;
+  --text-5xl--line-height: 0.98;
+
+  /* --- Radius (soft, rounded cards) --- */
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-card: 1.375rem;
+  --radius-pill: 999px;
+
+  /* --- Shadows (soft, warm-tinted) --- */
+  --shadow-soft: 0 1px 2px rgba(58, 38, 24, 0.04),
+    0 10px 30px -16px rgba(58, 38, 24, 0.2);
+  --shadow-lift: 0 2px 6px rgba(58, 38, 24, 0.06),
+    0 24px 48px -20px rgba(58, 38, 24, 0.3);
 }
 
+/* Fonts are injected by next/font as CSS variables; map them at runtime. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-text);
+    line-height: 1.08;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  /* Always-visible, generous keyboard focus (accessibility floor). */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Tasteful, optional motion — disabled under reduced-motion. */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade {
+  animation: fadeIn 0.6s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
