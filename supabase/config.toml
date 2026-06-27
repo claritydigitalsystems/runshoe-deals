@@ -1,0 +1,8 @@
+# Minimal Supabase CLI config for local migration tooling.
+# `project_id` is just a local label for the CLI; replace with your linked
+# project ref (or run `supabase link`) when you connect to your hosted project.
+project_id = "runshoe-deals"
+
+[db]
+# Default local Postgres major version used by `supabase start` / migrations.
+major_version = 15
