@@ -34,6 +34,4 @@ Before the app can connect to the database, copy `.env.local.example` to `.env.l
 
 `.env.local` is gitignored, so real credentials are never committed. Then run `npm install` and `npm run dev`. Supabase client helpers live in `src/lib/supabase/` (`client.ts` for browser/Client Components, `server.ts` for Server Components and Route Handlers).
 
-## Decision Log
-- 2026-06-27: Initial architecture and phasing decided — canonical product + offers model, model+gender comparison unit, sample-data-first v1, 5-phase plan, DTC storefront design direction.
-- 2026-06-27: Next.js + Supabase scaffold created — Next.js 16 (App Router) with TypeScript, Tailwind CSS, ESLint, `src/` directory, and `@/*` import alias. Added `@supabase/supabase-js` + `@supabase/ssr` with browser/server client helpers in `src/lib/supabase/`, and `.env.local` templating for Supabase credentials. Build verified clean. No DB schema yet — next step.
+Decisions are tracked separately in `DECISIONS.md`.
