@@ -4,6 +4,8 @@ import { usd } from "@/lib/format";
 
 export type RetailerOffer = {
   retailer: string;
+  /** Optional retailer logo (rendered small next to the name when present). */
+  logoUrl?: string;
   /** Current price (already the sale price if on sale). */
   price: number;
   /** Pre-sale price, when on sale. */
@@ -61,6 +63,14 @@ export function RetailerStack({ offers }: { offers: RetailerOffer[] }) {
 
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
+                  {offer.logoUrl && (
+                    // eslint-disable-next-line @next/next/no-img-element -- small retailer logo, placeholder for now
+                    <img
+                      src={offer.logoUrl}
+                      alt=""
+                      className="h-5 w-auto max-w-20 shrink-0 rounded object-contain"
+                    />
+                  )}
                   <span className="font-display text-base font-bold">
                     {offer.retailer}
                   </span>
