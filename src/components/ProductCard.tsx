@@ -1,4 +1,6 @@
 import { Badge } from "@/components/ui/Badge";
+import { ShoeImage } from "@/components/ShoeImage";
+import { productImage } from "@/lib/productImage";
 import { usd, genderLabel } from "@/lib/format";
 
 export type ProductCardData = {
@@ -6,7 +8,6 @@ export type ProductCardData = {
   model: string;
   gender: "men" | "women" | "unisex";
   category: string;
-  imageUrl: string;
   /** Best in-stock price (the "from" price). */
   bestPrice: number;
   /** Pre-sale price when this product's best offer is on sale. */
@@ -33,13 +34,13 @@ export function ProductCard({ product }: { product: ProductCardData }) {
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-card border border-line/70 bg-surface shadow-soft transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lift">
-      {/* Image area */}
+      {/* Image area — resolved by category via productImage() (one source of truth). */}
       <div className="relative aspect-square overflow-hidden bg-surface-sunk">
-        {/* eslint-disable-next-line @next/next/no-img-element -- placeholder preview, real <Image> later */}
-        <img
-          src={product.imageUrl}
+        <ShoeImage
+          src={productImage(product)}
           alt={`${product.brand} ${product.model}`}
-          className={`animate-fade size-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${
+          sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+          className={`animate-fade object-cover transition-transform duration-500 group-hover:scale-[1.04] ${
             product.soldOut ? "opacity-55 grayscale" : ""
           }`}
         />

@@ -61,9 +61,6 @@ export default async function CatalogPage({
                           model: item.model,
                           gender: item.gender,
                           category: item.category,
-                          imageUrl:
-                            item.image_url ??
-                            `https://picsum.photos/seed/${item.slug}/600/600`,
                           bestPrice: item.best_price ?? 0,
                           retailerCount: item.offer_count,
                           soldOut:

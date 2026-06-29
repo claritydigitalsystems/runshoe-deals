@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProductPage, bestAvailablePrice } from "@/lib/product";
 import { RetailerStack } from "@/components/RetailerStack";
+import { ShoeImage } from "@/components/ShoeImage";
+import { productImage } from "@/lib/productImage";
 import { CATEGORY_LABELS } from "@/lib/catalog";
 import { genderLabel, usd } from "@/lib/format";
 
@@ -27,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      images: product.image_url ? [product.image_url] : undefined,
+      images: [productImage(product)],
     },
   };
 }
@@ -42,8 +44,6 @@ export default async function ProductPage({ params }: Props) {
   const categoryText = product.category
     ? (CATEGORY_LABELS[product.category] ?? product.category)
     : null;
-  const image =
-    product.image_url ?? `https://picsum.photos/seed/${product.slug}/800/800`;
 
   return (
     <div className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
@@ -70,12 +70,13 @@ export default async function ProductPage({ params }: Props) {
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
         {/* Left: product */}
         <div>
-          <div className="overflow-hidden rounded-card border border-line bg-surface-sunk shadow-soft">
-            {/* eslint-disable-next-line @next/next/no-img-element -- placeholder product image, real <Image> later */}
-            <img
-              src={image}
+          <div className="relative aspect-square overflow-hidden rounded-card border border-line bg-surface-sunk shadow-soft">
+            <ShoeImage
+              src={productImage(product)}
               alt={`${product.brand} ${product.model}`}
-              className="animate-fade aspect-square w-full object-cover"
+              sizes="(min-width: 1024px) 560px, 100vw"
+              priority
+              className="animate-fade object-cover"
             />
           </div>
 
